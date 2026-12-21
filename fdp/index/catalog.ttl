@@ -1,48 +1,50 @@
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+# Migrated on 2026-12-21 from the bank's reference-implementation FDP at https://urjc.linkeddata.systems
+# by FLAIR-GG/scripts/fdp_to_lean_fdp.py.
+
+@prefix : <https://flair-gg.github.io/urjc-fdp/fdp/index/catalog.ttl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
-@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix fdp:     <https://w3id.org/fdp/fdp-o#> .
-@prefix r3d:     <http://www.re3data.org/schema/3-0#> .
-@prefix ldp:     <http://www.w3.org/ns/ldp#> .
-@prefix pim:     <http://www.w3.org/2000/10/swap/pim/doc#> .
-@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
-@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix :        <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/index/catalog.ttl#> .
+@prefix ejp: <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix fdp: <https://w3id.org/fdp/fdp-o#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix pim: <http://www.w3.org/2000/10/swap/pim/doc#> .
+@prefix r3d: <http://www.re3data.org/schema/3-0#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# The FAIR Data Point of one FLAIR-GG germplasm bank. Replace every XXX.
-#
-# FLAIR-GG additions to the Lean FDP template, so the FLAIR-GG FDP Index and Virtual Platform (VP)
-# see this FDP as they saw the bank's old reference-implementation FDP:
-#   - fdp:FAIRDataPoint and ejp:vpConnection ejp:VPDiscoverable: the VP lists only FDPs with both;
-#   - fdp:metadataCatalog next to fdp:hasCatalog: the Index and FDP clients follow metadataCatalog;
-#   - dcat:contactPoint with vcard:url: the VP groups everything it finds by this contact URL.
-
-# This FDP is a hash IRI in this document, like every catalog, so it dereferences to this Turtle.
-:fdp
-    a fdp:MetadataService, fdp:FAIRDataPoint, r3d:Repository ;
-    dcterms:title "Urjc FDP: XXX full name of the germplasm bank"@en ;
-    dcterms:description "XXX What the bank is, who runs it and what it conserves."@en ;
-    dcterms:publisher :publisher-curator ;
-    # Both addresses identify this FDP: the canonical IRI and the website that serves it (with text/turtle).
-    dcterms:identifier "https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/index/catalog.ttl#fdp" ,
-        "https://flair-gg.github.io/urjc-fdp/" ;
-    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+:fdp a r3d:Repository,
+        fdp:FAIRDataPoint,
+        fdp:MetadataService ;
+    dcterms:accessRights :access-rights ;
+    dcterms:description "El Banco de Germoplasma de la Universidad Rey Juan Carlos (BG URJC) se fundó en 2008 y actualmente consta de 512 accesiones y 222 especies. Pertenece al Área de Biodiversidad y Conservación de la URJC. Está compuesto por cuatro colecciones: Alta Montaña, Semiárida, Lupinus y Canarias. Se trata de un banco de conservación de semillas de comunidades de plantas silvestres. El objetivo es conservar ex situ una muestra representativa de toda la biodiversidad vegetal características de un hábitat, haciendo énfasis en aquellos hábitats definidos como prioritarios por la Directiva de Hábitats." ;
+    dcterms:hasPart <https://flair-gg.github.io/urjc-fdp/fdp/index/contributors.ttl> ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/",
+        "https://flair-gg.github.io/urjc-fdp/fdp/index/catalog.ttl#fdp" ;
+    dcterms:issued "2024-11-20T15:32:48.748589+00:00"^^xsd:dateTime ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
-    dcat:landingPage <https://flair-gg.github.io/urjc-fdp/> ;
-    dcat:contactPoint [ a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> ] ;
-    dcat:keyword "Germplasm" ;
-    ejp:vpConnection ejp:VPDiscoverable ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-12-04T11:42:27.241846+00:00"^^xsd:dateTime ;
+    dcterms:publisher :publisher ;
+    dcterms:title "Banco de Germoplasma de la Universidad Rey Juan Carlos" ;
     pim:persistencePolicy <https://github.com/FLAIR-GG/urjc-fdp/blob/main/PERSISTENCE.md> ;
-    dcterms:modified "2026-12-21"^^xsd:date ;
-    dcterms:hasPart <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/index/contributors.ttl> ;
-    # The catalog documents themselves, for clients that follow LDP containment.
-    ldp:contains
-        <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl> ;
-    fdp:hasCatalog
-        <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl#catalog> ;
-    fdp:metadataCatalog
-        <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl#catalog> .
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:keyword "Administrative",
+        "Germplasm",
+        "Location" ;
+    dcat:landingPage <https://flair-gg.github.io/urjc-fdp/> ;
+    dcat:theme vcard:Location,
+        <https://herculescrue.github.io/ROH/roh/#Administrative> ;
+    ldp:contains <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl> ;
+    ejp:personalData "false" ;
+    ejp:vpConnection ejp:VPDiscoverable ;
+    fdp:hasCatalog <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#catalog> ;
+    fdp:metadataCatalog <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#catalog> .
 
-:publisher-curator a foaf:Person ; foaf:name "markwilkinson" ; foaf:homepage <https://github.com/markwilkinson> .
+:access-rights a dcterms:RightsStatement ;
+    dcterms:description "This resource has no access restriction" .
+
+:publisher a foaf:Agent ;
+    foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" .
+

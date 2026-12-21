@@ -1,24 +1,24 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here. In a copy made with 'Use this template', the first deploy fills in repository, siteUrl and baseIri.",
-  "name": "Urjc FDP",
+  "name": "URJC FAIR Data Point",
   "repository": "FLAIR-GG/urjc-fdp",
   "branch": "main",
   "siteUrl": "https://flair-gg.github.io/urjc-fdp/",
-  "baseIri": "https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/",
+  "baseIri": "https://flair-gg.github.io/urjc-fdp/fdp/",
   "indexFolder": "index",
-  "headline": "Every way to get the *germplasm* data of this bank",
-  "description": "The FAIR Data Point of a FLAIR-GG germplasm bank: its collections, and every way to query them (SPARQL endpoint and REST lookups), as found by the FLAIR-GG FDP Index and Virtual Platform.",
+  "headline": "Every way to get the *germplasm* data of the BG URJC",
+  "description": "The FAIR Data Point of the Banco de Germoplasma de la Universidad Rey Juan Carlos (BG URJC), a FLAIR-GG germplasm bank: its collections, and every way to query them (SPARQL endpoint and REST lookups).",
   "keywords": [
     "FAIR Data Point",
     "FLAIR-GG",
     "germplasm",
-    "DCAT",
+    "URJC",
     "SPARQL"
   ],
   "maintainer": {
-    "name": "",
+    "name": "Mark Wilkinson",
     "github": "markwilkinson",
-    "orcid": ""
+    "orcid": "0000-0001-6960-357X"
   },
   "orcidForm": {
     "$comment": "Optional: the ORCID sign-in form in worker/ (see worker/README.md). url = the deployed worker; account = the GitHub account whose token the worker uses, so contributors.py credits the ORCID iD instead.",

@@ -1,110 +1,751 @@
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+# Migrated on 2026-12-21 from the bank's reference-implementation FDP at https://urjc.linkeddata.systems
+# by FLAIR-GG/scripts/fdp_to_lean_fdp.py.
+
+@prefix am: <https://flair-gg.github.io/urjc-fdp/fdp/vocab/access-methods.ttl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix vcard:   <http://www.w3.org/2006/vcard/ns#> .
-@prefix ejp:     <https://w3id.org/ejp-rd/vocabulary#> .
-@prefix edam:    <http://edamontology.org/> .
-@prefix flair:   <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
-@prefix am:      <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/vocab/access-methods.ttl#> .
-@prefix this:    <https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl#> .
+@prefix edam: <http://edamontology.org/> .
+@prefix ejp: <https://w3id.org/ejp-rd/vocabulary#> .
+@prefix flair: <https://w3id.org/flair-gg-app/flair-gg-application-ontology.owl#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix this: <https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# The collections of one FLAIR-GG germplasm bank: catalog -> dataset -> distribution -> data services.
-# Replace every XXX and every bank.example.org with the bank's own values.
-#
-# The Virtual Platform (VP) finds each data service through the FLAIR-GG FDP Index. It needs, on every
-# dcat:DataService: dcterms:title, dcat:endpointURL, dcat:endpointDescription (an OpenAPI document),
-# dcterms:type (one of the FLAIR-GG service types below) and ejp:vpConnection ejp:VPDiscoverable.
-# dcat:theme and dcat:keyword feed the VP's search: the species (World Flora Online IRIs and names).
+<https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
 
-this:catalog
-    a dcat:Catalog ;
-    dcterms:title "Germplasm Bank Collections"@en ;
-    dcterms:description "Descriptions of the collections of germplasm available at the XXX"@en ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
-    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+this:catalog a dcat:Catalog ;
     dcterms:accessRights this:access-open ;
-    dcat:landingPage <https://example.org/XXX-bank-home-page> ;
-    dcat:contactPoint this:contact ;
+    dcterms:description "Descriptions of the collections of germplasm available at the BG URJC" ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#catalog" ;
+    dcterms:issued "2024-11-20T16:10:32.878060+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-11-25T10:07:08.903330+00:00"^^xsd:dateTime,
+        "2026-12-04T11:42:27.163437+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" ] ;
+    dcterms:title "Germplasm Bank Collections" ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:dataset this:dataset ;
     dcat:keyword "Germplasm" ;
-    dcat:theme <https://schema.org/catalog> ;
-    ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:dataset this:dataset .
+    dcat:landingPage <https://bgurjc.weebly.com/> ;
+    dcat:theme schema:catalog ;
+    dcat:themeTaxonomy <https://www.worldfloraonline.org/taxon/wfo-0000000535>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000001679>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000008400>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000009145>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000018147>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000019900>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000023687>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000024616>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000028490>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000028808>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000035189>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000035705>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000036883>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000036918>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000044492>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000045085>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000053158>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000062154>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000066345>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000068649>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000072087>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000073416>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000075476>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000088048>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000091472>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000091632>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000092781>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000097195>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000113946>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000123323>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000123667>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000127579>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000129639>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000136030>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000163782>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000183362>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000191404>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000205204>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000209346>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212111>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212115>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212180>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212518>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212876>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212907>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212923>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213053>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213101>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213402>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213468>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213494>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213509>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213609>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213886>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213908>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213942>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000224181>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000236694>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000269372>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000301765>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000302167>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310086>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310125>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310173>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000321949>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000322156>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324248>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324555>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324951>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324991>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000355532>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000358711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000362154>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000363269>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000363786>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000366404>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000367818>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000369021>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000369571>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000374916>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000392804>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000394300>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000403586>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000409614>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000411015>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000425713>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000425925>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000434715>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000436962>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000437083>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000437165>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438267>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438305>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438666>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438864>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440039>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440200>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000445674>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446693>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446758>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446920>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000462651>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000462802>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000464866>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000465480>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000478119>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000486603>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000486713>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000487694>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000488244>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000493622>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000494893>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000495047>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000499021>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000534896>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000534924>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000545456>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000546497>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000546518>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000548177>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000548756>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000561191>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000566000>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000571616>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575340>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575755>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000594562>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000595615>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000614323>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000621338>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000643814>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000656282>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000676868>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693018>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693052>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693060>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000697915>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000698269>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000698901>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000700230>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000703848>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000703857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717300>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717374>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717501>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717646>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717760>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717782>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000724711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000736364>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000757278>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000765466>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000768572>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000777885>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000778139>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000788595>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000813777>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000813793>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000817419>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000817589>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000827406>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000828819>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000841757>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000844342>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000852552>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000861498>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870544>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870741>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870742>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000872372>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000873982>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000876856>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000878801>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000881131>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000890580>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000891824>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000898744>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000902591>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000921706>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000969381>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000969996>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000970562>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000985709>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001005999>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001018403>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001018948>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001034316>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001036894>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001096105>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001138964>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000021947>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000021996>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000056978>,
+        <https://www.worldfloraonline.org/taxon/wfo-1200072869> ;
+    ejp:personalData "false" ;
+    ejp:vpConnection ejp:VPDiscoverable .
 
-this:dataset
-    a dcat:Dataset ;
-    dcterms:title "XXX germplasm collections"@en ;
-    dcterms:description "Metadata snapshot of the XXX collections, taken in XXX month year"@en ;
-    dcat:version "XXX month year" ;
-    dcterms:publisher this:publisher-bank ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
-    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+this:distribution-sparql a dcat:Distribution ;
     dcterms:accessRights this:access-open ;
-    dcat:contactPoint this:contact ;
-    # One World Flora Online IRI per species in dcat:theme and its name in dcat:keyword.
-    dcat:theme <https://list.worldfloraonline.org/wfo-0000000000> ;
-    dcat:keyword "XXX species name" ;
-    ejp:vpConnection ejp:VPDiscoverable ;
-    dcat:distribution this:distribution-sparql .
-
-this:distribution-sparql
-    a dcat:Distribution ;
-    dcterms:title "XXX Germplasm SPARQL distribution"@en ;
-    dcterms:description "How to get it: send SPARQL 1.1 queries to https://bank.example.org/repositories/germplasm. The bank's REST lookups are listed as further access services."@en ;
+    dcterms:description "How to get it: send SPARQL 1.1 queries to https://urjc.linkeddata.systems/repositories/germplasm. The bank's REST lookups are listed as further access services. The SPARQL distribution of the BG URJC Germplasm to query URJC data related to collection passport data" ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#distribution-sparql" ;
+    dcterms:issued "2024-11-20T18:16:56.779244+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0> ;
+    dcterms:modified "2026-12-04T11:42:26.998530+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" ] ;
+    dcterms:title "BG URJC Germplasm SPARQL distribution" ;
     dcterms:type am:sparql-endpoint ;
-    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0/> ;
+    dcat:accessService this:service-iucn,
+        this:service-sparql,
+        this:service-species-location ;
+    dcat:accessURL <https://urjc.linkeddata.systems/repositories/germplasm> ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:keyword "SPARQL" ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ;
-    dcat:accessURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:accessService this:service-sparql , this:service-iucn , this:service-species-location .
-
-this:service-sparql
-    a dcat:DataService ;
-    dcterms:title "XXX Germplasm SPARQL Endpoint"@en ;
-    dcterms:description "The XXX germplasm SPARQL endpoint, for collection passport data"@en ;
-    dcterms:type edam:format_3790 ;
     dcat:theme edam:format_3790 ;
-    dcat:keyword "Germplasm" , "SPARQL" ;
-    dcat:endpointURL <https://bank.example.org/repositories/germplasm> ;
-    dcat:endpointDescription <https://wilkinsonlab.github.io/FLAIR-GG/VP/interfaces/XXX-germplasm-sparql.yaml> ;
-    dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-iucn
-    a dcat:DataService ;
-    dcterms:title "IUCN Risk Categorization Lookup"@en ;
-    dcterms:description "Looks up the species in the germplasm bank that are at-risk (IUCN categories \"Vulnerable\", \"Endangered\", \"Critically endangered\")"@en ;
+this:service-iucn a dcat:DataService ;
+    dcterms:accessRights this:access-open ;
+    dcterms:description "Looks up the species in the germplasm bank that are at-risk (IUCN categories \"Vulnerable\", \"Endangered\", \"Critically endangered\")" ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#service-iucn" ;
+    dcterms:issued "2025-04-23T13:38:24.419818+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-12-04T11:42:26.870546+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Wilkinson Lab" ] ;
+    dcterms:title "IUCN Risk Categorization Lookup" ;
     dcterms:type flair:IUCN_categorization ;
-    dcat:theme flair:IUCN_categorization ;
-    dcat:keyword "IUCN" , "at-risk species" , "endangered" ;
-    dcat:endpointURL <https://bank.example.org/api-local/IUCN_categories> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
-    dcat:landingPage <https://bank.example.org/api-local/#/IUCN_categories/get_IUCN_categories> ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:endpointDescription <https://urjc.linkeddata.systems/api-local/swagger> ;
+    dcat:endpointURL <https://urjc.linkeddata.systems/api-local/IUCN_categories> ;
+    dcat:keyword "Endangerment",
+        "IUCN",
+        "at-risk species",
+        "endangered" ;
+    dcat:landingPage <https://urjc.linkeddata.systems/api-local/#/IUCN_categories/get_IUCN_categories> ;
     dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+    dcat:theme <http://purl.obolibrary.org/obo/OMIT_0026696>,
+        <http://purl.obolibrary.org/obo/VBO_0300016>,
+        flair:IUCN_categorization ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:service-species-location
-    a dcat:DataService ;
-    dcterms:title "Collecting Site Coordinates by Species Name Lookup"@en ;
-    dcterms:description "Looks up the coordinates of all collecting sites for a specific species name in a germplasm bank. Compatible with GBIF and World Flora Online names."@en ;
+this:service-sparql a dcat:DataService ;
+    dcterms:accessRights this:access-open ;
+    dcterms:description "The BG URJC Germplasm SPARQL endpoint to query URJC related to collection passport data" ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#service-sparql" ;
+    dcterms:issued "2024-11-20T18:21:53.843849+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc/4.0> ;
+    dcterms:modified "2026-12-04T11:41:51.766191+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" ] ;
+    dcterms:title "BG URJC Germplasm SPARQL Endpoint" ;
+    dcterms:type edam:format_3790 ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:endpointDescription <https://wilkinsonlab.github.io/FLAIR-GG/VP/interfaces/urjc-germplasm-sparql.yaml> ;
+    dcat:endpointURL <https://urjc.linkeddata.systems/repositories/germplasm> ;
+    dcat:keyword "Germplasm",
+        "SPARQL" ;
+    dcat:servesDataset this:dataset ;
+    dcat:theme edam:format_3790 ;
+    ejp:personalData "false" ;
+    ejp:vpConnection ejp:VPDiscoverable .
+
+this:service-species-location a dcat:DataService ;
+    dcterms:accessRights this:access-open ;
+    dcterms:description "Looks up the coordinates of all collecting sites for a specific species name in a germplasm bank. Compatible with GBIF and World Flora Online names." ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#service-species-location" ;
+    dcterms:issued "2025-09-29T15:12:24.796901+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <http://purl.org/NET/rdflicense/cc-by4.0.ttl> ;
+    dcterms:modified "2026-08-06T11:05:50.537180+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "Wilkinson Lab" ] ;
+    dcterms:title "Collecting Site Coordinates by Species Name Lookup" ;
     dcterms:type flair:Coordinates_by_species ;
-    dcat:theme flair:Coordinates_by_species ;
-    dcat:keyword "Collecting site" , "Coordinates" ;
-    dcat:endpointURL <https://bank.example.org/api-local/species_location> ;
-    dcat:endpointDescription <https://bank.example.org/api-local/swagger> ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:endpointDescription <https://urjc.linkeddata.systems/api-local/swagger> ;
+    dcat:endpointURL <https://urjc.linkeddata.systems/api-local/species_location> ;
+    dcat:keyword "Collecting site",
+        "Coordinates" ;
+    dcat:landingPage this:dataset ;
     dcat:servesDataset this:dataset ;
-    dcterms:publisher this:publisher-bank ;
-    dcat:contactPoint this:contact ;
+    dcat:theme <http://semanticscience.org/resource/SIO_000071>,
+        flair:Coordinates_by_species ;
+    dcat:version "1.0.0" ;
+    ejp:personalData "false" ;
     ejp:vpConnection ejp:VPDiscoverable .
 
-this:publisher-bank a foaf:Organization ; foaf:name "XXX full name of the germplasm bank"@es ; foaf:homepage <https://example.org/XXX-bank-home-page> .
-this:contact a vcard:Agent ; vcard:url <https://example.org/XXX-contact-page> .
-this:access-open a dcterms:RightsStatement ; dcterms:description "This resource has no access restriction"@en .
+this:dataset a dcat:Dataset ;
+    dcterms:accessRights this:access-open ;
+    dcterms:description "Metadata snapshot of BG URJC taken in November 2024" ;
+    dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#dataset" ;
+    dcterms:issued "2024-11-20T16:12:52.952871+00:00"^^xsd:dateTime ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
+    dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
+    dcterms:modified "2026-12-04T11:42:27.077834+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a foaf:Agent ;
+            foaf:name "FLAIR-GG Project" ] ;
+    dcterms:title "BG URJC Nov 2024" ;
+    dcat:contactPoint [ a vcard:Agent ;
+            vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
+    dcat:distribution this:distribution-sparql ;
+    dcat:keyword "Adenocarpus hispanicus",
+        "Agrostis castellana",
+        "Agrostis rupestris",
+        "Alchemilla saxatilis",
+        "Allium schoenoprasum",
+        "Androsace villosa",
+        "Androsace vitaliana",
+        "Antennaria dioica",
+        "Anthyllis montana",
+        "Anthyllis vulneraria",
+        "Arenaria cavanillesiana",
+        "Arenaria purpurascens",
+        "Arenaria querioides",
+        "Aristolochia paucinervis",
+        "Armeria caespitosa",
+        "Arnoseris minima",
+        "Aster alpinus",
+        "Astragalus incanus",
+        "Astragalus sempervirens",
+        "Avenella flexuosa",
+        "Bassia prostrata",
+        "Biscutella valentina",
+        "Bistorta vivipara",
+        "Brassica repanda",
+        "Bupleurum fruticescens",
+        "Bupleurum ranunculoides",
+        "Bupleurum rigidum",
+        "Campanula herminii",
+        "Campanula scheuchzeri",
+        "Centaurea castellanoides",
+        "Centaurea hyssopifolia",
+        "Cephalaria leucantha",
+        "Cerastium ramosissimum",
+        "Cheirolophus anagensis",
+        "Cheirolophus burchardii",
+        "Cheirolophus metlesicsii",
+        "Cheirolophus tagananensis",
+        "Cheirolophus teydis",
+        "Cheirolophus webbianus",
+        "Clinopodium alpinum",
+        "Coincya monensis",
+        "Coris monspeliensis",
+        "Coronilla minima",
+        "Crepis pygmaea",
+        "Crocus carpetanus",
+        "Cynanchica aristata",
+        "Cynanchica pyrenaica",
+        "Cytisus oromediterraneus",
+        "Dactylis glomerata",
+        "Dianthus lusitanus",
+        "Dioscorea pyrenaica",
+        "Dipcadi serotinum",
+        "Draba verna",
+        "Erigeron alpinus",
+        "Erodium glandulosum",
+        "Erysimum penyalarense",
+        "Euphrasia willkommii",
+        "Festuca gautieri",
+        "Festuca hystrix",
+        "Festuca iberica",
+        "Festuca trichophylla",
+        "Fumana ericoides",
+        "Fumana procumbens",
+        "Fumana thymifolia",
+        "Gagea nevadensis",
+        "Galium lucidum",
+        "Galium pyrenaicum",
+        "Galium verum",
+        "Gentiana lutea",
+        "Gentiana pneumonanthe",
+        "Gentiana verna",
+        "Geranium cinereum",
+        "Globularia nudicaulis",
+        "Globularia repens",
+        "Hedysarum boveanum",
+        "Helianthemum apenninum",
+        "Helianthemum cinereum",
+        "Helianthemum hirtum",
+        "Helianthemum oelandicum",
+        "Helianthemum origanifolium",
+        "Helianthemum squamatum",
+        "Helianthemum syriacum",
+        "Helichrysum serotinum",
+        "Helichrysum stoechas",
+        "Helictochloa bromoides",
+        "Helictotrichon sedenense",
+        "Hieracium laniferum",
+        "Hippocrepis scabra",
+        "Hormathophylla lapeyrousiana",
+        "Jacobaea boissieri",
+        "Jasione crispa",
+        "Jasione laevis",
+        "Juniperus communis",
+        "Jurinea humilis",
+        "Jurinea pinnata",
+        "Koeleria crassipes",
+        "Koeleria vallesiana",
+        "Launaea pumila",
+        "Lavandula latifolia",
+        "Leontodon hispidus",
+        "Lepidium subulatum",
+        "Leucanthemopsis alpina",
+        "Leucanthemopsis pallida",
+        "Leuzea conifera",
+        "Linaria alpina",
+        "Linaria elegans",
+        "Linaria nivea",
+        "Linaria saxatilis",
+        "Linum narbonense",
+        "Linum suffruticosum",
+        "Lithodora fruticosa",
+        "Lonicera periclymenum",
+        "Lotus corniculatus",
+        "Lotus dorycnium",
+        "Lupinus gredensis",
+        "Lupinus hispanicus",
+        "Lupinus luteus",
+        "Luzula lactea",
+        "Luzula spicata",
+        "Macrochloa tenacissima",
+        "Marrubium supinum",
+        "Matthiola fruticulosa",
+        "Medicago sativa",
+        "Minuartia recurva",
+        "Murbeckiella boryi",
+        "Nardus stricta",
+        "Odontarrhena serpyllifolia",
+        "Onobrychis pyrenaica",
+        "Ononis cristata",
+        "Ononis minutissima",
+        "Ononis pusilla",
+        "Ononis tridentata",
+        "Oxytropis campestris",
+        "Paronychia kapela",
+        "Paronychia polygonifolia",
+        "Phlomis lychnitis",
+        "Phyteuma hemisphaericum",
+        "Phyteuma orbiculare",
+        "Pilosella officinarum",
+        "Pilosella vahlii",
+        "Plantago albicans",
+        "Plantago alpina",
+        "Plantago lanceolata",
+        "Plantago monosperma",
+        "Poa bulbosa",
+        "Potentilla alchimilloides",
+        "Poterium sanguisorba",
+        "Ptychotis saxifraga",
+        "Ranunculus neapolitanus",
+        "Reseda lutea",
+        "Retama sphaerocarpa",
+        "Rosa canina",
+        "Rumex acetosella",
+        "Salvia officinalis",
+        "Salvia rosmarinus",
+        "Santolina chamaecyparissus",
+        "Saponaria caespitosa",
+        "Saxifraga granulata",
+        "Saxifraga oppositifolia",
+        "Saxifraga pentadactylis",
+        "Saxifraga willkommiana",
+        "Scorzoneroides pyrenaica",
+        "Sedum atratum",
+        "Sedum brevifolium",
+        "Sedum candollei",
+        "Sempervivum vicentei",
+        "Senecio carpetanus",
+        "Senecio pyrenaicus",
+        "Seseli annuum",
+        "Sesleria albicans",
+        "Sideritis hirsuta",
+        "Sideritis hyssopifolia",
+        "Sideritis incana",
+        "Silene acaulis",
+        "Silene boryi",
+        "Silene ciliata",
+        "Silene mellifera",
+        "Silene vulgaris",
+        "Solidago virgaurea",
+        "Spergula morisonii",
+        "Staehelina dubia",
+        "Stipa pennata",
+        "Taraxacum dissectum",
+        "Taraxacum officinale",
+        "Teesdalia nudicaulis",
+        "Teucrium capitatum",
+        "Teucrium gnaphalodes",
+        "Thapsia villosa",
+        "Thymus lacaitae",
+        "Thymus praecox",
+        "Thymus vulgaris",
+        "Thymus zygis",
+        "Trifolium alpinum",
+        "Trifolium pratense",
+        "Trifolium thalii",
+        "Veronica fruticans",
+        "Veronica verna" ;
+    dcat:landingPage <https://bgurjc.weebly.com/> ;
+    dcat:theme <https://www.worldfloraonline.org/taxon/wfo-0000000535>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000001679>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000008400>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000009145>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000018147>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000019900>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000023687>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000024616>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000028490>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000028808>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000035189>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000035705>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000036883>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000036918>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000044492>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000045085>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000053158>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000062154>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000066345>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000068649>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000072087>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000073416>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000075476>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000088048>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000091472>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000091632>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000092781>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000097195>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000113946>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000123323>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000123667>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000127579>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000129639>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000136030>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000163782>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000183362>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000191404>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000205204>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000209346>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212111>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212115>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212180>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212518>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212876>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212907>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000212923>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213053>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213101>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213402>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213468>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213494>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213509>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213609>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213886>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213908>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000213942>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000224181>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000236694>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000269372>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000301765>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000302167>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310086>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310125>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000310173>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000321949>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000322156>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324248>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324555>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324951>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000324991>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000355532>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000358711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000362154>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000363269>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000363786>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000366404>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000367818>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000369021>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000369571>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000374916>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000392804>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000394300>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000403586>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000409614>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000411015>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000425713>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000425925>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000434715>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000436962>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000437083>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000437165>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438267>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438305>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438666>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000438864>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440039>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440200>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000440857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000445674>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446693>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446758>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000446920>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000462651>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000462802>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000464866>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000465480>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000478119>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000486603>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000486713>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000487694>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000488244>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000493622>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000494893>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000495047>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000499021>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000534896>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000534924>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000545456>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000546497>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000546518>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000548177>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000548756>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000561191>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000566000>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000571616>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575340>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000575755>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000594562>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000595615>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000614323>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000621338>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000643814>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000656282>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000676868>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693018>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693052>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000693060>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000697915>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000698269>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000698901>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000700230>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000703848>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000703857>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717300>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717374>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717501>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717646>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717760>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000717782>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000724711>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000736364>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000757278>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000765466>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000768572>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000777885>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000778139>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000788595>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000813777>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000813793>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000817419>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000817589>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000827406>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000828819>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000841757>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000844342>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000852552>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000861498>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870544>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870741>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000870742>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000872372>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000873982>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000876856>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000878801>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000881131>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000890580>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000891824>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000898744>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000902591>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000921706>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000969381>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000969996>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000970562>,
+        <https://www.worldfloraonline.org/taxon/wfo-0000985709>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001005999>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001018403>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001018948>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001034316>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001036894>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001096105>,
+        <https://www.worldfloraonline.org/taxon/wfo-0001138964>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000021947>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000021996>,
+        <https://www.worldfloraonline.org/taxon/wfo-1000056978>,
+        <https://www.worldfloraonline.org/taxon/wfo-1200072869> ;
+    ejp:personalData "false" ;
+    ejp:vpConnection ejp:VPDiscoverable .
 
-# Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
-this:catalog dcterms:identifier "https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl#catalog" , "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#catalog" .
-<https://raw.githubusercontent.com/FLAIR-GG/urjc-fdp/main/fdp/catalogs/catalog.ttl> foaf:primaryTopic this:catalog .
+this:access-open a dcterms:RightsStatement ;
+    dcterms:description "This resource has no access restriction" .
+
