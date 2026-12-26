@@ -17,16 +17,15 @@
 
 this:catalog a dcat:Catalog ;
     dcterms:accessRights this:access-open ;
-    dcterms:description "Descriptions of the collections of germplasm available at the BG URJC" ;
+    dcterms:description "Plant accessions conserved by the BG URJC germplasm bank, published as linked data for the FLAIR-GG network: a dataset of the accessions with their species and collecting sites, a SPARQL endpoint over it, and lookups of collecting-site coordinates by species and of IUCN Red List categories." ;
     dcterms:identifier "https://flair-gg.github.io/urjc-fdp/fdp/catalogs/catalog.ttl#catalog" ;
     dcterms:issued "2024-11-20T16:10:32.878060+00:00"^^xsd:dateTime ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en> ;
     dcterms:license <http://rdflicense.appspot.com/rdflicense/cc-by-nc-nd3.0> ;
-    dcterms:modified "2026-11-25T10:07:08.903330+00:00"^^xsd:dateTime,
-        "2026-12-04T11:42:27.163437+00:00"^^xsd:dateTime ;
+    dcterms:modified "2026-12-26T09:02:37+00:00"^^xsd:dateTime ;
     dcterms:publisher [ a foaf:Agent ;
             foaf:name "Mark D. Wilkinson and Santiago Moreno-Vázquez" ] ;
-    dcterms:title "Germplasm Bank Collections" ;
+    dcterms:title "BG URJC germplasm collections (Universidad Rey Juan Carlos)" ;
     dcat:contactPoint [ a vcard:Agent ;
             vcard:url <https://bgurjc.weebly.com/contacto.html> ] ;
     dcat:dataset this:dataset ;
